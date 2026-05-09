@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Amma 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(#ffe6ea, #fff);
+      overflow-x: hidden;
+    }
+
+    .page { display: none; padding: 20px; }
+    .active { display: block; }
+
+    h1 { color: #c94f7c; }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      background: #ff6f91;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .gift {
+      font-size: 90px;
+      margin-top: 15px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .photo {
+      width: 300px;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+
+    .balloon {
+      font-size: 100px;
+      margin: 20px;
+      cursor: pointer;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .balloon:hover {
+      transform: scale(1.2);
+    }
+
+    #result img {
+      width: 220px;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+
+    /* floating hearts */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      color: pink;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-800px); opacity: 0; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page active">
+  <h1>🌸 A surprise made with love 🌸</h1>
+  <div class="gift">🎁</div>
+  <h2>💖 Mummy 💖</h2>
+  <p>🌷 Lakshmita made this especially for you 🌷</p>
+  <p>✨ Open your surprise ✨</p>
+  <button onclick="start()">Open 💝</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page">
+  <h1>🌸 Happy Mother's Day, Ma 💖</h1>
+  <p>May 2026</p>
+
+  <img src="photo1.jpg" class="photo">
+
+  <p>To the woman who is my entire world 💖</p>
+  <h2>Mummy</h2>
+  <p>Celebrated & endlessly loved 🌸</p>
+
+  <button onclick="nextPage('p3')">Next 🎈</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="page">
+  <h1>🎈 Pop the Balloons 🎈</h1>
+
+  <div class="balloon" onclick="pop(this,'Happy Mother’s Day, Ma 💖','photo1.jpg')">🎈</div>
+  <div class="balloon" onclick="pop(this,'I love you, Ma ❤️','photo2.jpg')">🎈</div>
+  <div class="balloon" onclick="pop(this,'You are my everything 🌍','photo3.jpg')">🎈</div>
+  <div class="balloon" onclick="pop(this,'Always stay happy 😊','photo4.jpg')">🎈</div>
+  <div class="balloon" onclick="pop(this,'Thank you for everything 💖','photo5.jpg')">🎈</div>
+
+  <div id="result"></div>
+
+  <button onclick="nextPage('p4')">Next 💌</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="p4" class="page">
+  <h1>💌 My Message</h1>
+
+  <p>
+    Maa 💖,<br><br>
+
+    I love you more than words can ever express.  
+    You are my everything, my strength, and my happiness.  
+
+    I am truly grateful for everything you have done for me.  
+    In every lifetime, I wish to have you as my mother.  
+
+    Thank you for always being there for me.  
+
+    Lakshmita loves you more than you can ever imagine.  
+    I am so lucky to have a mother like you 💕
+  </p>
+
+  <h3>✨ Made with love by Lakshmita ✨</h3>
+
+</div>
+
+<script>
+
+function start(){
+  document.getElementById("music").play();
+  nextPage('p2');
+}
+
+function nextPage(id) {
+  document.getElementById("p1").style.display = "none";
+  document.getElementById("p2").style.display = "none";
+  document.getElementById("p3").style.display = "none";
+  document.getElementById("p4").style.display = "none";
+
+  document.getElementById(id).style.display = "block";
+}
+
+function pop(el, msg, img) {
+  el.innerHTML = "💥";
+  document.getElementById("result").innerHTML =
+    "<h3>" + msg + "</h3><img src='" + img + "'>";
+}
+
+/* floating hearts */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+</script>
+
+</body>
+</html>
